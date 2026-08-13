@@ -1,0 +1,4 @@
+chamados.db
+__pycache__/
+*.pyc
+.vscode/
