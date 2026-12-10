@@ -1,7 +1,10 @@
 package br.com.chamados.config;
 
+import java.sql.Timestamp;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.List;
+import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -9,6 +12,7 @@ import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.core.annotation.Order;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -44,14 +48,16 @@ public class DadosDemonstracao implements ApplicationRunner {
     private final ChamadoRepository chamados;
     private final ComentarioRepository comentarios;
     private final HistoricoRepository historico;
+    private final JdbcTemplate jdbc;
 
     public DadosDemonstracao(UsuarioRepository usuarios, UsuarioService usuarioService, ChamadoRepository chamados,
-            ComentarioRepository comentarios, HistoricoRepository historico) {
+            ComentarioRepository comentarios, HistoricoRepository historico, JdbcTemplate jdbc) {
         this.usuarios = usuarios;
         this.usuarioService = usuarioService;
         this.chamados = chamados;
         this.comentarios = comentarios;
         this.historico = historico;
+        this.jdbc = jdbc;
     }
 
     @Override
@@ -104,6 +110,12 @@ public class DadosDemonstracao implements ApplicationRunner {
                 "Fui transferida para o setor de compras e preciso de acesso à pasta compartilhada.",
                 Prioridade.MEDIA, Categoria.ACESSO, elisa, agora.minus(Duration.ofHours(30)), null, Status.ABERTO);
 
+        // Os eventos foram gravados agora; espalha cada linha do tempo entre a abertura e o momento atual
+        chamados.flush();
+        for (Chamado c : chamados.findAll()) {
+            espalharLinhaDoTempo(c.getId(), c.getCriadoEm(), agora);
+        }
+
         log.info("Dados de demonstração criados. Logins (senha {}): admin {}, técnico {}, cliente {}.",
                 SENHA, admin.getCpf(), bruno.getCpf(), daniel.getCpf());
     }
@@ -126,6 +138,36 @@ public class DadosDemonstracao implements ApplicationRunner {
             }
         }
         return c;
+    }
+
+    /**
+     * Distribui eventos e comentários do chamado, na ordem em que foram criados, ao longo de 80% do intervalo
+     * entre a abertura e agora, e acerta as datas de atualização, resolução e fechamento.
+     */
+    private void espalharLinhaDoTempo(Long chamadoId, Instant inicio, Instant agora) {
+        List<Map<String, Object>> itens = jdbc.queryForList("""
+                select 'historico_chamados' as tabela, id, criado_em, 0 as ordem from historico_chamados
+                 where chamado_id = ?
+                union all
+                select 'comentarios', id, criado_em, 1 from comentarios where chamado_id = ?
+                order by criado_em, ordem, id
+                """, chamadoId, chamadoId);
+        long intervalo = Duration.between(inicio, agora).toMillis() * 8 / 10;
+        Instant ultimo = inicio;
+        for (int i = 0; i < itens.size(); i++) {
+            Map<String, Object> item = itens.get(i);
+            ultimo = inicio.plusMillis(intervalo * i / itens.size());
+            jdbc.update("update " + item.get("tabela") + " set criado_em = ? where id = ?",
+                    Timestamp.from(ultimo), item.get("id"));
+        }
+        jdbc.update("""
+                update chamados c set atualizado_em = ?,
+                  resolvido_em = case when c.resolvido_em is null then null else (select max(h.criado_em)
+                    from historico_chamados h where h.chamado_id = c.id and h.valor_novo = 'RESOLVIDO') end,
+                  fechado_em = case when c.fechado_em is null then null else (select max(h.criado_em)
+                    from historico_chamados h where h.chamado_id = c.id and h.valor_novo = 'FECHADO') end
+                 where c.id = ?
+                """, Timestamp.from(ultimo), chamadoId);
     }
 
     private static Status[] caminhoAte(Status destino) {
