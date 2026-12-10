@@ -4,6 +4,8 @@ Aplicação full stack para abertura, acompanhamento e resolução de chamados d
 
 ![Java](https://img.shields.io/badge/Java-21-orange) ![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.2-6DB33F) ![React](https://img.shields.io/badge/React-19-61DAFB) ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1) [![CI](https://github.com/allantavaress/sistema-de-chamados/actions/workflows/ci.yml/badge.svg)](https://github.com/allantavaress/sistema-de-chamados/actions/workflows/ci.yml)
 
+📄 **[Documentação completa em PDF](docs/Sistema-de-Chamados-Documentacao.pdf)**: arquitetura, fluxo de atendimento, modelo de dados, API e segurança em 9 páginas.
+
 ![Painel da equipe de suporte](docs/screenshots/painel.png)
 
 ## 🖼️ Telas
