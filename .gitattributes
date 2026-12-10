@@ -1,0 +1,5 @@
+* text=auto
+# Scripts executados no Linux/Docker precisam de quebra de linha LF
+mvnw text eol=lf
+*.sh text eol=lf
+mvnw.cmd text eol=crlf

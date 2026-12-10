@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: chamados-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/chamados}
+    username: ${DB_USER:chamados}
+    password: ${DB_PASSWORD:chamados}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+
+server:
+  # Necessário atrás do Nginx/proxy para montar URLs corretas
+  forward-headers-strategy: framework
+
+app:
+  jwt:
+    # Em produção defina JWT_SECRET com pelo menos 32 caracteres.
+    # Se ficar vazio, uma chave aleatória é gerada a cada inicialização.
+    secret: ${JWT_SECRET:}
+    expiracao: ${JWT_EXPIRACAO:8h}
+    emissor: chamados-api
+  cors:
+    # Só é necessário se o front-end for servido de outra origem (ex.: http://localhost:5173)
+    origens-permitidas: ${CORS_ORIGENS:}
+  admin:
+    # Cria o primeiro administrador se ainda não existir nenhum
+    nome: ${ADMIN_NOME:Administrador}
+    cpf: ${ADMIN_CPF:}
+    senha: ${ADMIN_SENHA:}
+  seguranca:
+    login-max-tentativas: 5
+    login-bloqueio: 15m
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
