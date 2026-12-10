@@ -3,3 +3,9 @@
 mvnw text eol=lf
 *.sh text eol=lf
 mvnw.cmd text eol=crlf
+
+# Estatísticas de linguagem do GitHub: o Maven Wrapper é gerado, não conta como código do projeto
+backend/mvnw linguist-vendored
+backend/mvnw.cmd linguist-vendored
+*.pdf binary
+*.png binary
