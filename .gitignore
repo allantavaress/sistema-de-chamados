@@ -1,4 +1,19 @@
-chamados.db
-__pycache__/
-*.pyc
+# Segredos e configurações locais
+.env
+*.local
+
+# Back-end (Maven)
+backend/target/
+*.iml
+.idea/
+
+# Front-end (Node)
+node_modules/
+frontend/dist/
+*.log
+
+# Editores e sistema
 .vscode/
+.claude/
+.DS_Store
+Thumbs.db
