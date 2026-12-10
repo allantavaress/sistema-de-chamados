@@ -2,7 +2,19 @@
 
 Aplicação full stack para abertura, acompanhamento e resolução de chamados de suporte técnico — com fluxo de atendimento, prazos (SLA) por prioridade, histórico auditável e controle de acesso por perfil.
 
-![Java](https://img.shields.io/badge/Java-21-orange) ![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.2-6DB33F) ![React](https://img.shields.io/badge/React-19-61DAFB) ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1)
+![Java](https://img.shields.io/badge/Java-21-orange) ![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.2-6DB33F) ![React](https://img.shields.io/badge/React-19-61DAFB) ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1) [![CI](https://github.com/allantavaress/sistema-de-chamados/actions/workflows/ci.yml/badge.svg)](https://github.com/allantavaress/sistema-de-chamados/actions/workflows/ci.yml)
+
+![Painel da equipe de suporte](docs/screenshots/painel.png)
+
+## 🖼️ Telas
+
+| Detalhe do chamado (visão do técnico) | Lista com filtros e prazos |
+|---|---|
+| ![Detalhe do chamado com linha do tempo e nota interna](docs/screenshots/chamado.png) | ![Lista de chamados](docs/screenshots/chamados.png) |
+| **Tema escuro automático** | **Gestão de usuários (admin)** |
+| ![Painel no tema escuro](docs/screenshots/painel-escuro.png) | ![Gestão de usuários](docs/screenshots/usuarios.png) |
+| **Login** | **Celular (visão do cliente)** |
+| ![Tela de login](docs/screenshots/login.png) | <img src="docs/screenshots/mobile.png" alt="Chamado resolvido no celular, aguardando confirmação do cliente" width="260"> |
 
 ## 🚀 Funcionalidades
 
